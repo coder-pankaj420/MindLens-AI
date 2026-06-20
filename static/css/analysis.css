@@ -1,0 +1,238 @@
+body{
+
+    margin:0;
+
+    background:#0f172a;
+
+    color:white;
+
+    font-family:Arial,sans-serif;
+
+    min-height:100vh;
+
+    padding:40px;
+}
+
+.analysis-container{
+
+    width:90%;
+
+    max-width:1000px;
+
+    margin:auto;
+}
+
+.header-card{
+
+    background:linear-gradient(
+        135deg,
+        rgba(56,189,248,0.15),
+        rgba(99,102,241,0.15)
+    );
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    border-radius:28px;
+
+    padding:35px;
+
+    text-align:center;
+
+    backdrop-filter:blur(20px);
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 0 40px rgba(56,189,248,0.15);
+}
+
+.header-card h1{
+
+    margin:0;
+
+    font-size:48px;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
+}
+
+.date{
+
+    color:#cbd5e1;
+
+    margin-top:12px;
+
+    font-size:15px;
+}
+
+.status-row{
+
+    display:flex;
+
+    gap:20px;
+
+    margin-bottom:20px;
+}
+
+.badge{
+
+    flex:1;
+
+    text-align:center;
+
+    padding:15px;
+
+    border-radius:16px;
+
+    font-weight:bold;
+
+    font-size:18px;
+}
+
+.emotion{
+
+    background:
+    rgba(56,189,248,0.12);
+
+    border:
+    1px solid #38bdf8;
+
+    box-shadow:
+    0 0 25px rgba(56,189,248,0.2);
+}
+
+.risk{
+
+    background:
+    rgba(34,197,94,0.12);
+
+    border:
+    1px solid #22c55e;
+
+    box-shadow:
+    0 0 25px rgba(34,197,94,0.2);
+}
+
+.card{
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:24px;
+
+    padding:30px;
+
+    margin-bottom:25px;
+
+    backdrop-filter:blur(20px);
+
+    transition:all 0.35s ease;
+}
+
+.card h2{
+
+    margin-top:0;
+}
+
+.journal-text{
+
+    line-height:1.8;
+
+    color:#cbd5e1;
+}
+
+pre{
+
+    white-space:pre-wrap;
+
+    word-wrap:break-word;
+
+    font-family:inherit;
+
+    line-height:1.8;
+
+    color:#e2e8f0;
+}
+
+.buttons{
+
+    text-align:center;
+
+    margin-top:30px;
+}
+
+.btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:#38bdf8;
+
+    color:white;
+
+    padding:14px 30px;
+
+    border-radius:12px;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+
+    background:#0ea5e9;
+}
+
+.analysis-text{
+
+    color:#e2e8f0;
+
+    line-height:1.9;
+
+    font-size:16px;
+}
+
+.card{
+
+    transition:0.3s;
+}
+
+.card:hover{
+
+    transform:
+    translateY(-8px);
+
+    border-color:#38bdf8;
+
+    box-shadow:
+    0 0 35px rgba(56,189,248,0.2);
+}
+
+.card h2{
+
+    color:#38bdf8;
+
+    margin-bottom:18px;
+}
+
+.analysis-text{
+
+    color:#e2e8f0;
+
+    line-height:2;
+
+    font-size:17px;
+}
+
+.journal-text{
+
+    color:#cbd5e1;
+
+    line-height:2;
+
+    font-size:17px;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MindLens Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/analysis.css') }}">
+
+</head>
+
+<body>
+
+    <div class="analysis-container">
+
+        <div class="header-card">
+
+            <h1>🧠 MindLens Analysis</h1>
+
+            <p class="date">
+                {{ current_time }}
+            </p>
+
+        </div>
+
+        <div class="status-row">
+
+            <div class="badge emotion">
+                😊 Emotion: {{ emotion }}
+            </div>
+
+            <div class="badge risk">
+                ⚠️ Risk: {{ risk_level }}
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>📔 Your Journal</h2>
+
+            <p class="journal-text">
+                {{ content }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🧠 AI Insight</h2>
+
+            <p class="analysis-text">
+                {{ insight }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>💡 Personalized Recommendation</h2>
+
+            <p class="analysis-text">
+                {{ recommendation }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🧘 Mental Exercises</h2>
+
+            <p class="analysis-text">
+                {{ mental_exercises }}
+            </p>
+
+        </div>
+
+        {% if therapy and therapy != "Not Needed Currently" %}
+
+        <div class="card">
+
+            <h2>🩺 Professional Support</h2>
+
+            <p class="analysis-text">
+                {{ therapy }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <div class="buttons">
+
+            <a href="/" class="btn">
+                Back Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

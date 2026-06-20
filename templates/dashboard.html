@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MindLens Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <div class="header">
+            <h1>📊 MindLens Dashboard</h1>
+
+            <p>
+                Your personal mental wellness overview
+            </p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h2>{{ latest_emotion }}</h2>
+                <span>Latest Emotion</span>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{ latest_risk }}</h2>
+                <span>Risk Level</span>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{ total_journals }}</h2>
+                <span>Total Journals</span>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{ latest_score }}/20</h2>
+                <span>Wellness Score</span>
+            </div>
+
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="section-card chart-card">
+
+                <h2>😊 Emotion Distribution</h2>
+
+                <canvas id="emotionChart"></canvas>
+
+            </div>
+
+            <div class="section-card chart-card">
+
+                <h2>📈 Wellness Trend</h2>
+
+                <canvas id="wellnessChart"></canvas>
+
+                <p class="empty-msg">
+                Complete screenings regularly to unlock
+                AI-powered wellness trend analysis.
+                </p>
+
+            </div>
+
+            <div class="heatmap-grid">
+
+                {% for day in
+                ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] %}
+
+                    <div class="heatmap-day">
+
+                        <span>{{ day }}</span>
+
+                        <div class="
+                            heat-cell
+
+                            {% if heatmap_data.get(day,0) >= 3 %}
+                                level-4
+
+                            {% elif heatmap_data.get(day,0) == 2 %}
+                                level-3
+
+                            {% elif heatmap_data.get(day,0) == 1 %}
+                                level-2
+
+                            {% else %}
+                                level-0
+                            {% endif %}
+                        ">
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="section-card">
+
+            <h2>📔 Recent Journal Activity</h2>
+
+            {% if journals %}
+
+                {% for journal in journals[-5:]|reverse %}
+
+                <div class="journal-item">
+                    <strong>{{ journal.emotion }}</strong>
+                    <p>
+                        {{ journal.created_at.strftime('%d %b %Y • %I:%M %p') }}
+                    </p>
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No journal entries yet.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const emotionData = {{ emotion_counts | tojson }};
+
+        new Chart(
+        document.getElementById("emotionChart"),
+        {
+            type:"pie",
+
+            data:{
+                labels:Object.keys(emotionData),
+
+                datasets:[{
+                    data:Object.values(emotionData)
+                }]
+            }
+        }
+        );
+
+    </script>
+
+    <script>
+
+        const wellnessScores =
+        {{ wellness_scores | tojson }};
+
+        new Chart(
+        document.getElementById("wellnessChart"),
+        {
+            type:"line",
+
+            data:{
+                labels: wellnessScores.map(
+                    (_,i)=>`Attempt ${i+1}`
+                ),
+
+                datasets:[{
+
+                    label:"Wellness Score",
+
+                    data:wellnessScores,
+
+                    tension:0.4
+
+                }]
+            }
+        }
+        );
+
+    </script>
+
+    <div class="section-card">
+
+    <h2>🧠 AI Wellness Summary</h2>
+
+    <div class="summary-grid">
+
+        <div>
+            <strong>Overall Mood</strong>
+            <p>{{ latest_emotion }}</p>
+        </div>
+
+        <div>
+            <strong>Risk Status</strong>
+            <p>{{ latest_risk }}</p>
+        </div>
+
+        <div>
+            <strong>Journal Activity</strong>
+            <p>{{ total_journals }} Entries Logged</p>
+        </div>
+
+        <div>
+            <strong>AI Observation</strong>
+            <p>
+                Consistent journaling and behavioral
+                screening help identify emotional
+                patterns over time.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+    
+
+    
+
+</body>
+
+</html>

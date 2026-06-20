@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MindLens</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            🧠 MindLens
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#features">Features</a>
+
+            <a href="#">About</a>
+
+            <a href="#">Contact</a>
+
+        {% if username %}
+
+            <div class="user-menu">
+
+                <button class="nav-btn">
+                    👤 {{ username }} ▼
+                </button>
+
+                <div class="dropdown">
+
+                    <a href="/logout">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <a href="/login" class="nav-btn">
+                Login
+            </a>
+
+        {% endif %}
+
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <h1 class="logo-main">
+            🧠 MindLens
+        </h1>
+
+        <p class="subtitle">
+            AI Powered Mental Health Platform
+        </p>
+
+        <p class="description">
+            Detect emotional distress early through
+            AI-powered journaling, behavioral screening
+            and personalized mental wellness insights.
+        </p>
+
+        <button class="hero-btn">
+            Get Started
+        </button>
+
+    </div>
+
+    <section class="features" id="features">
+
+        <a href="/journal" class="card-link">
+
+            <div class="feature-card">
+
+                <h3>📔 AI Journal Analysis</h3>
+
+                <p>
+                    Analyze emotions from daily journal entries
+                    and track mental wellness trends.
+                </p>
+
+            </div>
+
+        </a>
+
+        <a href="/screener" class="card-link">
+
+            <div class="feature-card">
+
+                <h3>🧠 Behavioral Screening</h3>
+
+                <p>
+                    Early risk detection through structured
+                    psychological assessments.
+                </p>
+
+            </div>
+
+        </a>
+
+        <a href="/dashboard" class="card-link">
+
+            <div class="feature-card">
+
+                <h3>📊 Personal Dashboard</h3>
+
+                <p>
+                    Visualize mood patterns, progress and
+                    personalized recommendations.
+                </p>
+
+            </div>
+
+        </a>
+
+    </section>
+
+    
+
+</body>
+
+</html>

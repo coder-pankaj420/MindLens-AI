@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MindLens Journal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/journal.css') }}">
+
+</head>
+
+<body>
+
+    <div class="journal-container">
+
+        <div class="journal-card">
+
+            <h1>🧠 MindLens Journal</h1>
+
+            <p class="subtitle">
+                Express your thoughts freely. Your journal will be analyzed by AI to understand emotional patterns and provide personalized wellness insights.
+            </p>
+
+            <form method="POST">
+
+                <textarea
+                    name="content"
+                    placeholder="How are you feeling today?
+
+Write freely about your day, emotions, thoughts, achievements, worries, stress, motivation or anything on your mind..."
+                    required></textarea>
+
+                <button
+                    type="submit"
+                    class="submit-btn">
+
+                    ✨ Analyze Journal
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

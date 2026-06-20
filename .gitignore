@@ -1,0 +1,17 @@
+.env
+
+__pycache__/
+
+*.pyc
+
+instance/
+
+venv/
+
+.venv/
+
+mindlens.db
+
+*.db
+
+.vscode/

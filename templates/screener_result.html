@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MindLens Screening Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/analysis.css') }}">
+
+</head>
+
+<body>
+
+<div class="analysis-container">
+
+    <div class="header-card">
+
+        <h1>🧠 Behavioral Screening Analysis</h1>
+
+        <p class="date">
+            AI-Powered Mental Wellness Assessment
+        </p>
+
+    </div>
+
+    <div class="status-row">
+
+        <div class="badge emotion">
+
+            Wellness Score:
+            {{ score }}/20
+
+        </div>
+
+        <div class="badge risk">
+
+            Risk:
+            {{ risk_level }}
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🧠 AI Insight</h2>
+
+        <p class="analysis-text">
+
+            {{ insight }}
+
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>💡 Recommendations</h2>
+
+        <p class="analysis-text">
+
+            {{ recommendation }}
+
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🧘 Mental Exercises</h2>
+
+        <p class="analysis-text">
+
+            {{ mental_exercises }}
+
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🤝 Professional Support</h2>
+
+        <p class="analysis-text">
+
+            {{ therapy }}
+
+        </p>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="/" class="btn">
+
+            Back Home
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
